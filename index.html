@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Parking | Group 3</title>
+<meta name="description" content="Explore Group 3’s proposed low-cost parking system for small lots. Try the four-space simulation and watch the presentation.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102820;--green:#087952;--lime:#baff77}
+body{margin:0;color:var(--ink);font:1rem/1.55 Arial,Helvetica,sans-serif;background:#fafcf8}
+a{color:inherit;text-underline-offset:5px}
+.wrap{width:min(89%,1250px);margin:auto}
+header,.row,nav,.brand,.cta,.meter,.legend{display:flex;align-items:center}
+header,.meter,.row{justify-content:space-between}
+header{height:88px;border-bottom:1px solid #d4ded6}
+.brand{font-weight:750;font-size:1.36rem;letter-spacing:-1px;gap:10px;text-decoration:none}
+.brand b{background:var(--green);border-radius:11px;color:white;font-size:26px;width:39px;height:39px;text-align:center;line-height:39px}
+nav{gap:36px;font-size:.94rem;font-weight:600}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+nav a:last-child{padding:11px 21px;border:1px solid;border-radius:40px}
+.hero{display:grid;grid-template-columns: .9fr 1.1fr;align-items:center;gap:5%;padding:clamp(65px,7vw,118px) 0}
+.tag,.small{font:bold .83rem/1.5 'Courier New',monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--green)}
+.tag:before{content:'';display:inline-block;background:currentColor;width:28px;height:2px;vertical-align:middle;margin-right:11px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(3.6rem,5.65vw,5.7rem);line-height:1.01;letter-spacing:-.068em;margin:22px 0}
+em{font-style:normal;color:var(--green)}
+p{color:#455e54}
+.intro{font-size:1.12rem;max-width:465px}h1{font-size:clamp(3rem,5vw,4.8rem)}
+.cta{display:inline-flex;background:var(--green);color:white;border-radius:32px;text-decoration:none;font-weight:bold;gap:12px;padding:16px 24px;margin-top:30px}
+.cta:before{content:'';border:7px solid transparent;border-left:11px solid;border-right:0}
+.cta:hover{background:#11513c}
+.board{background:#122722;border-radius:25px;padding:24px;color:white;box-shadow:0 22px 48px #17372c26}
+.meter{padding:0 3px 19px}
+.meter strong{font-size:1.23rem;letter-spacing:-.5px}
+#count{color:var(--lime)}
+.small{color:#c4d3cd;font-size:.77rem}
+.lot{display:grid;grid-template-columns:repeat(4,1fr);background:#333e41 url("grain.svg");border-radius:12px;overflow:hidden;position:relative;padding:10% 4% 13%}
+.lot:before,.lot:after{content:'';position:absolute;inset:0 0 auto;height:10%;background:repeating-linear-gradient(90deg,#9da7a6,#c3cbc9 1px,#acb6b5 49px,#788380 50px);border-bottom:4px solid #606c69;box-shadow:0 5px 7px #0005}
+.lot:after{top:auto;bottom:8%;height:3px;background:repeating-linear-gradient(90deg,#ccd4cd99 0 32px,transparent 32px 62px);border:none;box-shadow:none}
+button{cursor:pointer;font:inherit;color:inherit}
+.bay{aspect-ratio:.55;position:relative;background:none;border:0;border-left:3px solid #eeeaddb3;padding:0}
+.bay:last-child{border-right:3px solid #eeeaddb3}
+.bay:before{content:'';position:absolute;inset:5% 19% auto;height:5%;background:repeating-linear-gradient(115deg,#242c2a 0 12%,#f5c453 12% 25%);box-shadow:0 3px 3px #0008;border-radius:3px}
+.bay:after{content:'';position:absolute;inset:13% 6% 7%;background:#38eb871c;border:2px dashed #83f8ab99;border-radius:9px}
+.bay:hover,.bay:focus-visible{background:#ffffff20;outline:2px solid white;outline-offset:-3px}
+.bay[aria-pressed=true]:after,.bay[aria-pressed=true] .open,.bay[aria-pressed=false] svg{display:none}
+.bay svg{position:absolute;inset:9% 5%;width:90%;height:83%;filter:drop-shadow(4px 6px 3px #0008)}
+.open{display:grid;place-content:center;position:absolute;inset:0;color:#b2ffc4;font-weight:bold;font-size:clamp(.85rem,1.2vw,1.1rem)}
+.open b{font-size:1.7em;line-height:1.3;border:2px solid;border-radius:9px;width:1.5em;margin:0 auto 7px}
+.id{position:absolute;bottom:-13%;left:0;right:0;font:bold .92rem monospace;display:flex;justify-content:center;align-items:center;gap:7px}
+.id:before{content:'';width:10px;height:10px;border-radius:50%;background:#71fa9d;box-shadow:0 0 10px #65fa8dcc}
+[aria-pressed=true] .id:before{background:#ff756c;box-shadow:0 0 10px #ff655b88}
+.legend{font-size:.91rem;color:#d4e1da;justify-content:space-between;padding:18px 3px 0;gap:10px}
+#reset{background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:5px}
+section{padding:86px 0}
+.tint{background:#e9f2eb}
+h2{font-size:clamp(2.35rem,3.7vw,4rem);letter-spacing:-.055em;line-height:1.07;margin:16px 0 26px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin-top:42px}
+article{border-top:1px solid #a5bcae;padding-top:24px}
+h3{font-size:1.38rem;letter-spacing:-.04em;margin:12px 0 6px}
+article svg{stroke:var(--green);fill:none;stroke-width:2;stroke-linecap:round;width:42px}
+.split{display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:8%}
+.split p+p{margin-top:16px}
+.dark{background:var(--ink);color:white}
+.dark p{color:#d1dfd8;margin-bottom:22px}
+.dark a,.dark .tag{color:var(--lime)}
+iframe{width:100%;aspect-ratio:16/9;border:none;border-radius:14px;background:black}
+footer{padding:30px 0;font-size:.92rem}
+@media(max-width:960px){.hero,.split{grid-template-columns:1fr;gap:38px}.hero,.wrap{max-width:690px}.intro{max-width:580px}h1{font-size:clamp(2.4rem,11vw,4.8rem)}nav{gap:18px}.cols{grid-template-columns:1fr;gap:30px}section{padding:56px 0}.row{flex-wrap:wrap;gap:14px}}
+@media(max-width:680px){nav a:not(:last-child){display:none}nav a:last-child{padding:8px 12px;font-size:.87rem}.brand{font-size:1.1rem}.brand b{width:32px;height:32px;line-height:32px;font-size:22px}header{height:72px}.hero{padding:42px 0 50px}.intro{font-size:1.06rem}.board{padding:13px;border-radius:17px}.meter{padding:4px 0 14px}.meter strong{font-size:1rem}.small{font-size:.75rem;letter-spacing:0}.legend{font-size:.84rem;padding:11px 0 0}.id{font-size:.76rem;gap:4px}.bay{border-left-width:2px}.id:before{width:7px;height:7px}.open{font-size:.78rem}.lot:after{bottom:6%}}
+</style></head>
+<body id="top">
+<header class="wrap"><a class="brand" href="#top"><b>P</b>Group 3</a><nav><a href="#system">How it works</a><a href="#customers">Who it’s for</a><a href="#presentation">Presentation</a></nav></header>
+<main>
+<div class="wrap hero">
+<div><div class="tag">Our IoT project</div>
+<h1>Smart Parking<br><em>System</em></h1>
+<p class="intro">Ever driven through a whole parking lot just to find out it’s full? Our idea is to put a sensor at each spot so drivers and the person running the lot can see what’s open before anyone has to drive around.</p>
+<a class="cta" href="#presentation">Watch our presentation</a></div>
+<div class="board" role="group" aria-label="Simulated parking dashboard">
+<div class="meter"><strong aria-live="polite"><span id="count">2 of 4</span> spaces open</strong><span class="small">4-spot demo</span></div>
+<div class="lot"></div>
+<div class="legend"><span>Tap a spot to add or remove a car.</span><button id="reset">Reset</button></div>
+</div></div>
+<section class="tint" id="system"><div class="wrap"><div class="tag">How it works</div><h2>What happens when a car pulls in?</h2>
+<div class="cols">
+<article><svg viewBox="0 0 40 40"><rect x="2" y="21" width="36" height="16" rx="4"/><circle cx="11" cy="29" r="5"/><circle cx="29" cy="29" r="5"/><path d="M13 15Q20 9 27 15M8 9Q20 -1 32 9"/></svg><h3>The sensor checks the distance</h3><p>We’d use an HC-SR04 ultrasonic sensor for each spot. It sends out a pulse and times the echo. When a car pulls in, the echo comes back sooner.</p></article>
+<article><svg viewBox="0 0 40 40"><path d="M2 13Q20 -3 38 13M8 20Q20 9 32 20M14 27Q20 21 26 27"/><circle cx="20" cy="33" r="2"/></svg><h3>The ESP32 sends an update</h3><p>The ESP32 microcontroller reads that distance. If it’s below the limit we set for that spot, the ESP32 marks it as taken and sends the update over Wi-Fi.</p></article>
+<article><svg viewBox="0 0 40 40"><rect x="2" y="5" width="36" height="25" rx="3"/><path d="M20 30V36M12 36H28M10 13V22M17 13V22M24 13V22M31 13V22"/></svg><h3>The count changes</h3><p>In our demo, two spots start out open. Try parking a car in A2. The light turns red and the count drops to one. Tap A2 again and it turns green.</p></article>
+</div></div></section>
+<section id="customers" class="wrap split"><div><div class="tag">Who it’s for</div><h2>Why start with<br><em>smaller lots?</em></h2></div>
+<div><p>Imagine you manage an apartment building in New York with 20 parking spots. A tenant asks if there’s room for a visitor. With our system, you could check the screen instead of walking outside to count cars.</p><p>We’re looking at garages, apartment buildings, schools and small businesses with about 10 to 50 spots. Cameras and payment systems can be expensive to install and maintain. If all you need is a count, we think it makes sense to start with a few sensors and add more as you go.</p></div></section>
+<section id="presentation" class="dark"><div class="wrap split"><div><div class="tag">Group 3</div><h2>Our presentation</h2><p>We looked at Lesly Guzman’s proposal for a low-cost smart parking system. In this video we go over how it works, what it would cost to build and what we think is missing.</p><a href="https://www.youtube.com/watch?v=z8jrXYcm9g4" target="_blank" rel="noopener">Watch on YouTube</a></div>
+<iframe title="IoT Smart Parking System – Group 3 presentation" src="https://www.youtube.com/embed/z8jrXYcm9g4" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></section>
+<section class="wrap split"><div><div class="tag">Our next step</div><h2>Testing four spots indoors</h2></div><div><p>The demo above shows how we want the dashboard to work. We’d need 12 weeks and an estimated $1,500 to build and test a four-spot prototype. That estimate leaves out labor and manufacturing. We haven’t set a selling price yet.</p><p>Our goal is to get at least 95 out of 100 readings right in controlled tests. We’d also check for missed Wi-Fi updates and ask local owners what they’d pay to install the system. Before trying it outside, we’d need to protect the sensors from the weather.</p></div></section>
+</main>
+<footer class="tint"><div class="wrap row"><strong>Group 3</strong><span>Gabriel Loor · Cole Kido · Michael Kadatskiy · Lesly Guzman</span><a href="#top">Back to top</a></div></footer>
+<script src="lot.js"></script></body></html>
+
